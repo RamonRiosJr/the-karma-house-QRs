@@ -1,5 +1,8 @@
 .venv/
+venv/
 __pycache__/
 *.pyc
 .system_generated/
 .wrangler/
+.DS_Store
+Thumbs.db

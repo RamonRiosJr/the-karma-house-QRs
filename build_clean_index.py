@@ -3,7 +3,7 @@ html_content = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Karma House - Wi-Fi & Website Sign</title>
+  <title>The Karma House - Wi-Fi, Website &amp; Save Kratom Signs</title>
   <link rel="icon" type="image/webp" href="karma_logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -360,21 +360,30 @@ html_content = """<!DOCTYPE html>
       display: block;
     }
     .view-web-only,
-    .view-review-only {
+    .view-review-only,
+    .view-kratom-only {
       display: none;
     }
 
     html[data-view="wifi"] .view-wifi-only { display: block; }
     html[data-view="wifi"] .view-web-only,
-    html[data-view="wifi"] .view-review-only { display: none; }
+    html[data-view="wifi"] .view-review-only,
+    html[data-view="wifi"] .view-kratom-only { display: none; }
 
     html[data-view="web"] .view-wifi-only,
-    html[data-view="web"] .view-review-only { display: none; }
+    html[data-view="web"] .view-review-only,
+    html[data-view="web"] .view-kratom-only { display: none; }
     html[data-view="web"] .view-web-only { display: block; }
 
     html[data-view="review"] .view-wifi-only,
-    html[data-view="review"] .view-web-only { display: none; }
+    html[data-view="review"] .view-web-only,
+    html[data-view="review"] .view-kratom-only { display: none; }
     html[data-view="review"] .view-review-only { display: block; }
+
+    html[data-view="kratom"] .view-wifi-only,
+    html[data-view="kratom"] .view-web-only,
+    html[data-view="kratom"] .view-review-only { display: none; }
+    html[data-view="kratom"] .view-kratom-only { display: block; }
 
     /* Toast */
     .toast {
@@ -529,6 +538,9 @@ html_content = """<!DOCTYPE html>
         font-size: 0.98rem !important;
         font-weight: 800 !important;
       }
+      html[data-size="4x6"] .view-kratom-only .cred-val {
+        font-size: 0.82rem !important;
+      }
 
       /* 2. Common 5" x 7" Tabletop Frame (MAXIMIZED & BALANCED) */
       html[data-size="5x7"] .wifi-card {
@@ -614,6 +626,9 @@ html_content = """<!DOCTYPE html>
       html[data-size="5x7"] .view-review-only .cred-val {
         font-size: 1.35rem !important;
       }
+      html[data-size="5x7"] .view-kratom-only .cred-val {
+        font-size: 1.12rem !important;
+      }
 
       /* 3. Common 8.5" x 11" Full Sheet (Wall / Counter Easel) */
       html[data-size="letter"] .wifi-card {
@@ -682,6 +697,9 @@ html_content = """<!DOCTYPE html>
       </button>
       <button class="pill-btn" id="btn-view-review" onclick="switchView('review')">
         ⭐ Google Reviews
+      </button>
+      <button class="pill-btn" id="btn-view-kratom" onclick="switchView('kratom')">
+        🌿 Save Kratom
       </button>
     </div>
 
@@ -770,6 +788,17 @@ html_content = """<!DOCTYPE html>
         </div>
       </div>
 
+      <!-- Save Kratom Advocacy View Content -->
+      <div class="view-kratom-only">
+        <div class="cred-row" style="justify-content: space-between;">
+          <div class="cred-meta">
+            <span class="cred-label" style="min-width: unset;">ADVOCACY:</span>
+            <span class="cred-val" style="font-size: 0.98rem; color: var(--gold-light);">ProtectKratom.org/colorado</span>
+          </div>
+          <a href="https://www.protectkratom.org/colorado" target="_blank" rel="noopener" class="copy-btn" style="text-decoration: none; padding: 0.35rem 0.75rem; background: var(--gold); color: #ffffff; border: none; font-weight: 700;">Take Action 🌿</a>
+        </div>
+      </div>
+
     </div>
 
   </div>
@@ -783,12 +812,15 @@ html_content = """<!DOCTYPE html>
       <a href="https://thekarmahouse.org" target="_blank" rel="noopener" class="action-btn" style="text-decoration: none; font-size: 0.78rem; padding: 0.45rem 1rem;">
         🌐 TheKarmaHouse.org
       </a>
+      <a href="https://www.protectkratom.org/colorado" target="_blank" rel="noopener" class="action-btn" style="text-decoration: none; font-size: 0.78rem; padding: 0.45rem 1rem;">
+        🌿 Save Kratom Colorado
+      </a>
     </div>
     <p>&copy; 2026 <strong>The Karma House Kava &amp; Community Lounge</strong> &bull; All Rights Reserved</p>
     <p class="dev-credits">
       Custom Signage &amp; QR Infrastructure by 
       <a href="https://ramonrios.net" target="_blank" rel="noopener" class="dev-link">Ramon Rios Jr.</a> 
-      | <a href="https://coqui.cloud" target="_blank" rel="noopener" class="dev-link">Coqui Cloud</a>
+      | <a href="https://coqui.cloud" target="_blank" rel="noopener" class="dev-link">Coqui Cloud Dev Co.</a>
     </p>
   </footer>
 
@@ -798,6 +830,7 @@ html_content = """<!DOCTYPE html>
     const qrWifiSrc = "karma_wifi_qr_branded.png";
     const qrWebSrc = "karma_website_qr_branded.png";
     const qrReviewSrc = "karma_review_qr_branded.png";
+    const qrKratomSrc = "karma_kratom_qr_branded.png";
 
     function switchView(viewName) {
       const html = document.documentElement;
@@ -806,6 +839,7 @@ html_content = """<!DOCTYPE html>
       const btnWifi = document.getElementById('btn-view-wifi');
       const btnWeb = document.getElementById('btn-view-web');
       const btnReview = document.getElementById('btn-view-review');
+      const btnKratom = document.getElementById('btn-view-kratom');
       const subtitle = document.getElementById('card-subtitle');
       const qrImg = document.getElementById('qr-image');
       const scanHint = document.querySelector('#scan-hint-text span');
@@ -813,6 +847,7 @@ html_content = """<!DOCTYPE html>
       btnWifi.classList.toggle('active', viewName === 'wifi');
       btnWeb.classList.toggle('active', viewName === 'web');
       btnReview.classList.toggle('active', viewName === 'review');
+      btnKratom.classList.toggle('active', viewName === 'kratom');
 
       if (viewName === 'wifi') {
         subtitle.textContent = 'GUEST WI-FI';
@@ -829,6 +864,11 @@ html_content = """<!DOCTYPE html>
         qrImg.src = qrReviewSrc;
         qrImg.alt = 'Google Reviews QR Code';
         scanHint.textContent = 'Scan with camera to leave us a 5-star review';
+      } else if (viewName === 'kratom') {
+        subtitle.textContent = 'SAVE KRATOM • COLORADO';
+        qrImg.src = qrKratomSrc;
+        qrImg.alt = 'Protect Kratom Colorado QR Code';
+        scanHint.textContent = 'Scan with camera to help keep kratom legal & safe in Colorado';
       }
     }
 
@@ -866,6 +906,14 @@ html_content = """<!DOCTYPE html>
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 1600);
     }
+
+    (function initViewFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const initialView = params.get('view');
+      if (['wifi', 'web', 'review', 'kratom'].includes(initialView)) {
+        switchView(initialView);
+      }
+    })();
   </script>
 </body>
 </html>

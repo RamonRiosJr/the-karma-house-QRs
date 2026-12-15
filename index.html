@@ -385,6 +385,57 @@
     html[data-view="kratom"] .view-review-only { display: none; }
     html[data-view="kratom"] .view-kratom-only { display: block; }
 
+    /* Save Kratom Plaque: Clean Single-Line URL + Centered Screen Action */
+    .kratom-plaque-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 100%;
+      text-align: center;
+    }
+
+    .view-kratom-only .kratom-url {
+      display: block;
+      width: 100%;
+      text-align: center;
+      white-space: nowrap;
+      word-break: normal;
+      overflow-wrap: normal;
+      text-decoration: none;
+      color: var(--gold-light);
+      font-size: clamp(0.76rem, 3.6vw, 1.04rem);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .view-kratom-only .kratom-url:hover {
+      text-decoration: underline;
+    }
+
+    html[data-size="5x7"] .view-kratom-only .kratom-url {
+      font-size: clamp(0.84rem, 3.6vw, 1.2rem);
+    }
+
+    html[data-size="letter"] .view-kratom-only .kratom-url {
+      font-size: clamp(0.88rem, 3.6vw, 1.28rem);
+    }
+
+    .kratom-cta {
+      padding: 0.35rem 0.9rem;
+      background: var(--gold);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+    }
+
+    html[data-theme="dark"] .kratom-cta {
+      background: var(--gold);
+      color: #0b0f19;
+      border: none;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -538,8 +589,11 @@
         font-size: 0.98rem !important;
         font-weight: 800 !important;
       }
-      html[data-size="4x6"] .view-kratom-only .cred-val {
-        font-size: 0.82rem !important;
+      html[data-size="4x6"] .view-kratom-only .kratom-url {
+        font-size: 1.02rem !important;
+        white-space: nowrap !important;
+        word-break: normal !important;
+        letter-spacing: 0 !important;
       }
 
       /* 2. Common 5" x 7" Tabletop Frame (MAXIMIZED & BALANCED) */
@@ -626,8 +680,11 @@
       html[data-size="5x7"] .view-review-only .cred-val {
         font-size: 1.35rem !important;
       }
-      html[data-size="5x7"] .view-kratom-only .cred-val {
-        font-size: 1.12rem !important;
+      html[data-size="5x7"] .view-kratom-only .kratom-url {
+        font-size: 1.22rem !important;
+        white-space: nowrap !important;
+        word-break: normal !important;
+        letter-spacing: 0 !important;
       }
 
       /* 3. Common 8.5" x 11" Full Sheet (Wall / Counter Easel) */
@@ -679,6 +736,12 @@
         color: #000000 !important;
         font-size: 1.45rem !important;
         font-weight: 800 !important;
+      }
+      html[data-size="letter"] .view-kratom-only .kratom-url {
+        font-size: 1.48rem !important;
+        white-space: nowrap !important;
+        word-break: normal !important;
+        letter-spacing: 0 !important;
       }
     }
   </style>
@@ -790,12 +853,9 @@
 
       <!-- Save Kratom Advocacy View Content -->
       <div class="view-kratom-only">
-        <div class="cred-row" style="justify-content: space-between;">
-          <div class="cred-meta">
-            <span class="cred-label" style="min-width: unset;">ADVOCACY:</span>
-            <span class="cred-val" style="font-size: 0.98rem; color: var(--gold-light);">ProtectKratom.org/colorado</span>
-          </div>
-          <a href="https://www.protectkratom.org/colorado" target="_blank" rel="noopener" class="copy-btn" style="text-decoration: none; padding: 0.35rem 0.75rem; background: var(--gold); color: #ffffff; border: none; font-weight: 700;">Take Action 🌿</a>
+        <div class="kratom-plaque-stack">
+          <a href="https://www.protectkratom.org/colorado" target="_blank" rel="noopener" class="cred-val kratom-url">ProtectKratom.org/colorado</a>
+          <a href="https://www.protectkratom.org/colorado" target="_blank" rel="noopener" class="copy-btn kratom-cta">Take Action 🌿</a>
         </div>
       </div>
 
